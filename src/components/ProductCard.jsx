@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import { useApp } from "../context/AppContext"; // 1. Import the hook
 
 export default function ProductCard({ item }) {
+  const { addToCart } = useApp(); // 2. Get the addToCart function
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -12,7 +15,6 @@ export default function ProductCard({ item }) {
     >
       {/* 1. FULL-SIZE PRODUCT IMAGE AREA */}
       <div className="relative h-48 md:h-52 w-full overflow-hidden rounded-[1.5rem] bg-[#F9F9F7]">
-        {/* Subtle Overlay to ensure badge readability */}
         <div className="absolute inset-0 bg-black/5 z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
         
         <motion.img
@@ -22,7 +24,6 @@ export default function ProductCard({ item }) {
           transition={{ duration: 0.6, ease: "easeOut" }}
           src={item.img}
           alt={item.name}
-          // UPDATED: w-full h-full and object-cover makes it fill the div
           className="w-full h-full object-cover object-center"
         />
 
@@ -62,7 +63,8 @@ export default function ProductCard({ item }) {
         {/* HIGH-END ADD BUTTON */}
         <motion.button
           whileTap={{ scale: 0.95 }}
-          className="relative overflow-hidden flex items-center gap-2 bg-stone-900 text-white pl-4 pr-3 py-2 rounded-full group/btn hover:bg-amber-600 transition-all duration-300 shadow-md"
+          onClick={() => addToCart(item)} // 3. ADD THIS CLICK HANDLER
+          className="relative z-20 overflow-hidden flex items-center gap-2 bg-stone-900 text-white pl-4 pr-3 py-2 rounded-full group/btn hover:bg-amber-600 transition-all duration-300 shadow-md"
         >
           <span className="text-[10px] font-bold uppercase tracking-wider">Add</span>
           <div className="bg-white/20 p-1 rounded-full group-hover/btn:rotate-90 transition-transform duration-300">
